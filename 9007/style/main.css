@@ -1095,3 +1095,14 @@ hr {
     margin-top: 90px !important; }
   .game-message .lower {
     margin-top: 30px !important; } }
+
+/* The site plays this in a frame that is smaller than the 984x984 board, so on a
+   school Chromebook most of the grid sat off-screen: the board looked empty and
+   the arrow keys scrolled the page instead of moving the tiles. Scale the whole
+   container down to whatever the viewport can show, and drop the huge page
+   margin so the board is visible without scrolling. */
+body {
+  margin: 12px 0; }
+
+.container {
+  width: 984px; }

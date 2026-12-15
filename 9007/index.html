@@ -348,5 +348,31 @@ document.addEventListener('DOMContentLoaded', function() {
 		border-color: blue;
 	}
   </style>
+  <script>
+    /* The board is a fixed 984x984, which is wider and taller than the game
+       overlay on a school Chromebook: the grid ran off the frame (the page just
+       scrolled on arrow keys) so the game looked like it never loaded. Scale the
+       whole page to whatever the frame can show. */
+    (function () {
+      function fitBoard() {
+        var box = document.querySelector('.container');
+        if (!box) return;
+        // Measure unzoomed, otherwise each resize would shrink the already
+        // shrunken box again.
+        box.style.zoom = 1;
+        var w = box.offsetWidth || 984, h = box.offsetHeight || 1180;
+        var s = Math.min(1, (window.innerWidth - 16) / w, (window.innerHeight - 16) / h);
+        if ('zoom' in box.style) {
+          box.style.zoom = s;
+        } else {
+          box.style.transformOrigin = 'top center';
+          box.style.transform = 'scale(' + s + ')';
+        }
+      }
+      window.addEventListener('resize', fitBoard);
+      window.addEventListener('load', fitBoard);
+      fitBoard();
+    })();
+  </script>
 </body>
 </html>
